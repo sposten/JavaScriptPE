@@ -907,7 +907,7 @@ export default function format(n) {            // one default export per file
 import format, { levelFor, XP_PER_LEVEL } from './math.js';
 import * as math from './math.js';             // namespace import
 import { readFile } from 'node:fs/promises';   // built-in Node module
-import { Hono } from 'hono';                   // package from node_modules
+// import { Hono } from 'hono';                // package from node_modules (after npm install, §25)
 
 console.log(format(250), levelFor(250));       // → '250 XP' 3
 
