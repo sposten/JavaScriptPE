@@ -2156,7 +2156,9 @@ Then replace `package.json`'s `scripts` (keep the `dependencies` npm just wrote)
   "scripts": {
     "dev": "vite",
     "dev:api": "node --watch --env-file-if-exists=.env server/index.js",
-    "test": "node --test \"test/**/*.test.js\" && vitest run",
+    "test:api": "node --test \"test/**/*.test.js\"",
+    "test:unit": "vitest run",
+    "test": "npm run test:api && npm run test:unit",
     "lint": "eslint .",
     "format": "prettier --write .",
     "build": "vite build",
@@ -2385,7 +2387,7 @@ test('404s on a missing quest', async () => {
 ```
 
 ```bash
-npm test
+npm run test:api
 ```
 ```text
 ✔ starts empty (9.8ms)
@@ -2397,7 +2399,7 @@ npm test
 ℹ fail 0
 ```
 
-(The `npm test` script also runs Vitest afterward; you'll add those tests in Section 34.) Four tests in under a tenth of a second, covering the happy path, validation and the "not found" case. Whenever you fix a bug, add a test that reproduces it first; it can never come back unnoticed.
+(Run `npm run test:api` for now—`npm test` also runs Vitest, which exits with an error until `vite.config.js` and your frontend tests exist in Sections 33–34.) Four tests in under a tenth of a second, covering the happy path, validation and the "not found" case. Whenever you fix a bug, add a test that reproduces it first; it can never come back unnoticed.
 
 ### 33. The Frontend: Vanilla JavaScript
 
