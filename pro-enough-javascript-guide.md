@@ -2674,8 +2674,10 @@ Add `eslint.config.js` (the same file as Section 26, which already lists the `sr
 
 ```bash
 echo '{ "singleQuote": true, "printWidth": 100 }' > .prettierrc.json
-printf 'dist\nquests.db\n' > .prettierignore
+printf 'dist\nquests.db\npackage-lock.json\n' > .prettierignore
 ```
+
+(Listing `package-lock.json` keeps Prettier from failing on or rewriting npm's machine-generated lockfile.)
 
 Now the full check, which is exactly what a CI server should run on every push:
 
