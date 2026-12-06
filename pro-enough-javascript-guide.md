@@ -1761,7 +1761,7 @@ Never commit `node_modules/` itself; put it in `.gitignore` (the Pro Enough Guid
 
 #### npm vs. pnpm vs. Yarn vs. Bun
 - **npm** ships with Node. It's the safe default, and it's what this guide uses.
-- **pnpm** stores each package version once on disk and links it into projects, so installs are fast and use far less space. It's strict about undeclared dependencies, which catches real bugs, and it has excellent **workspaces** (many packages in one repo). Many teams have switched to it. Enable it with `corepack enable pnpm` or `npm install -g pnpm`.
+- **pnpm** stores each package version once on disk and links it into projects, so installs are fast and use far less space. It's strict about undeclared dependencies, which catches real bugs, and it has excellent **workspaces** (many packages in one repo). Many teams have switched to it. Install it with `npm install -g pnpm` (or pnpm's standalone installer; Node stopped bundling Corepack in Node 25, so `corepack enable pnpm` now requires `npm install -g corepack` first).
 - **Yarn** was the popular alternative for years and is still common in existing codebases.
 - **Bun** includes a very fast npm-compatible installer (`bun install`).
 
@@ -3002,7 +3002,7 @@ Every term, acronym and tool mentioned in this guide, in plain English.
 - **Closure:** A function together with the outer variables it captured.
 - **Coercion:** JavaScript automatically converting a value from one type to another.
 - **CommonJS (CJS):** Node's original module system, using `require` and `module.exports`.
-- **Corepack:** A tool bundled with some Node versions for managing package-manager versions like pnpm and Yarn.
+- **Corepack:** A tool for managing package-manager versions like pnpm and Yarn; bundled with Node 16–24, and installed separately via `npm install -g corepack` on Node 25+.
 - **CORS (Cross-Origin Resource Sharing):** Headers that let a server allow pages from other origins to read its responses.
 - **CSP (Content Security Policy):** A response header telling the browser which scripts and resources may load; a defense against XSS.
 - **CSRF (Cross-Site Request Forgery):** Tricking a logged-in user's browser into sending an unwanted request.
