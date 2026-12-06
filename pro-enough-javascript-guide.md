@@ -2758,18 +2758,18 @@ An **origin** is scheme + host + port: `http://localhost:5173` and `http://local
 
 ```mermaid
 sequenceDiagram
-  participant P as Page at app.example
+  participant P as Page at https://app.example
   participant B as Browser
-  participant A as API at api.example
+  participant A as API at https://api.example
   P->>B: fetch PUT /quests/1 with JSON
-  B->>A: Preflight: OPTIONS, Origin app.example
-  A-->>B: Access-Control-Allow-Origin: app.example
+  B->>A: Preflight: OPTIONS, Origin: https://app.example
+  A-->>B: Allow-Origin: https://app.example, Allow-Methods: PUT, Allow-Headers: Content-Type
   B->>A: The real PUT request
-  A-->>B: 200 OK plus CORS headers
+  A-->>B: 200 OK plus Access-Control-Allow-Origin
   B-->>P: Response handed to your code
 ```
 
-Key facts: CORS is enforced **by the browser**, to protect users; `curl` and servers ignore it entirely, so it is *not* a way to protect your API. Fix CORS errors **on the server**, by allowing your specific frontend origin (Hono has a `cors()` middleware; Express has the `cors` package), or avoid them entirely with a same-origin setup like Quest Log's proxy. Never "fix" CORS with `Access-Control-Allow-Origin: *` on an API that uses cookies or private data.
+Key facts: CORS is enforced **by the browser**, to protect users; `curl` and servers ignore it entirely, so it is *not* a way to protect your API. Fix CORS errors **on the server**, by allowing your specific frontend origin (including the scheme, like `https://app.example`; Hono has a `cors()` middleware and Express has the `cors` package), or avoid them entirely with a same-origin setup like Quest Log's proxy. Browsers already reject `Access-Control-Allow-Origin: *` on credentialed (`Access-Control-Allow-Credentials: true`) requests, so never work around that by blindly echoing back whatever `Origin` header the request sent—and avoid `*` on internal/private APIs that rely on network access rather than cookies.
 
 #### npm Supply-Chain Risks
 Every dependency is code that runs with your permissions, plus *its* dependencies. Attacks seen in the wild include **typosquatting** (`expresss`), hijacked maintainer accounts publishing malicious versions of popular packages, and self-spreading worms (the "Shai-Hulud" campaigns of 2025 and 2026) that stole tokens from developer machines and CI, then used them to publish more infected packages.
