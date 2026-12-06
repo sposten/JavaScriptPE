@@ -93,9 +93,16 @@ flowchart TD
 Use a **version manager** instead of a system package, so you can switch Node versions per project without `sudo`:
 
 ```bash
-# macOS or Linux: install fnm (Fast Node Manager), then Node
+# macOS or Linux: install fnm (Fast Node Manager)
 curl -fsSL https://fnm.vercel.app/install | bash   # or: brew install fnm
-fnm install --lts        # latest Long-Term Support release
+
+# Hook fnm into your shell (the curl installer adds this to ~/.zshrc or ~/.bashrc;
+# Homebrew users must add it manually), then reload your shell or run it once now:
+eval "$(fnm env --use-on-cd)"
+
+# Install and activate the latest Long-Term Support release
+fnm install --lts
+fnm use --lts
 node --version
 npm --version
 ```
