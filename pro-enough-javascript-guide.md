@@ -2570,15 +2570,25 @@ form.addEventListener('submit', async (event) => {
 list.addEventListener('change', async (event) => {
   if (!event.target.matches('input[type="checkbox"]')) return;
   const id = event.target.closest('li').dataset.id;
-  await setDone(id, event.target.checked).catch((err) => showError(err.message));
-  await refresh();
+  try {
+    await setDone(id, event.target.checked);
+    await refresh();
+  } catch (err) {
+    render(); // revert checkbox to last known state without clearing the error
+    showError(err.message);
+  }
 });
 
 list.addEventListener('click', async (event) => {
-  if (!event.target.matches('button.delete')) return;
-  const id = event.target.closest('li').dataset.id;
-  await deleteQuest(id).catch((err) => showError(err.message));
-  await refresh();
+  const button = event.target.closest('button.delete');
+  if (!button) return;
+  const id = button.closest('li').dataset.id;
+  try {
+    await deleteQuest(id);
+    await refresh();
+  } catch (err) {
+    showError(err.message);
+  }
 });
 
 refresh();
