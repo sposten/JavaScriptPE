@@ -767,12 +767,19 @@ const detached = player.hello;     // copy the function, lose the dot
 // detached();                     // TypeError: Cannot read properties of undefined (reading 'name')
 ```
 
-That second call is the bug you'll hit most. The function didn't change; the **call site** lost its `player.` prefix, so `this` became `undefined`. It happens whenever you pass a method as a callback:
+That second call is the bug you'll hit most. The function didn't change; the **call site** lost its `player.` prefix, so `this` became `undefined` (in strict mode). The same loss of `this` happens whenever you pass a method as a callback:
 
 ```js
-// setTimeout(player.hello, 0);                // same bug: called later as a plain function
-setTimeout(() => player.hello(), 0);           // fix 1: wrap it so the dot is kept
-setTimeout(player.hello.bind(player), 0);      // fix 2: bind permanently sets this
+const greeter = {
+  name: 'alex',
+  sayHi() {
+    console.log(`hi, I'm ${this.name}`);
+  },
+};
+
+// setTimeout(greeter.sayHi, 0);               // lost the dot: `this` is window/Timeout, not greeter
+setTimeout(() => greeter.sayHi(), 0);          // fix 1: wrap it so the dot is kept → "hi, I'm alex"
+setTimeout(greeter.sayHi.bind(greeter), 0);    // fix 2: bind permanently sets this → "hi, I'm alex"
 ```
 
 #### Arrow Functions Borrow `this`
@@ -803,7 +810,7 @@ broken.hello();                         // → "hi, I'm undefined"
 
 In DOM event listeners, skip `this` and read `event.currentTarget` instead; it works in arrows too (Section 22).
 
-> **Try It Yourself (3 mins):** In the console, create the `player` object above. Run `const f = player.hello; f()` and read the error. Fix it three ways: `f.call(player)`, `player.hello.bind(player)()`, and `(() => player.hello())()`.
+> **Try It Yourself (3 mins):** In your ES module playground (`scratch.js`, which runs in strict mode), create the `player` object above, run `const f = player.hello; console.log(f());`, and read the `TypeError`. (Browser consoles and the Node REPL run in non-strict mode by default, where `this` falls back to `globalThis` instead of throwing—add `'use strict';` if you test there.) Fix it three ways: `f.call(player)`, `player.hello.bind(player)()`, and `(() => player.hello())()`.
 
 ### 13. Prototypes and Classes
 
