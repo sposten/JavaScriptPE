@@ -1331,7 +1331,7 @@ const start = Date.now();
 while (Date.now() - start < 3000) {} // busy-wait 3 seconds: the tab is frozen
 ```
 
-Fixes, in order of preference: do less work (better algorithm, fewer DOM changes); break the work into chunks with `await` between them; or move heavy computation to a **Web Worker** (browser) or **worker thread** (Node), which runs on a separate thread and messages results back.
+Fixes, in order of preference: do less work (better algorithm, fewer DOM changes); break the work into chunks and yield to the **task queue** between them—for example with `await new Promise((r) => setTimeout(r, 0))` (or `await scheduler.yield()` in modern browsers, `setImmediate` in Node), **not** a bare `await Promise.resolve()`, which stays in the microtask queue and still blocks rendering; or move heavy computation to a **Web Worker** (browser) or **worker thread** (Node), which runs on a separate thread and messages results back.
 
 #### Callbacks: the Original Async Style
 Before promises, async APIs took a **callback**, a function to call when the work finished. Node's classic convention passes the error first:
