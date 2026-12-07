@@ -1984,7 +1984,7 @@ node quest.ts                     # just works on current Node
 npx tsc --noEmit                  # type checking is still a separate step
 ```
 
-Limits to know: Node only strips *erasable* syntax, so TypeScript features that generate code (like `enum` and parameter properties) need the `--experimental-transform-types` flag or should be avoided; Node ignores `tsconfig.json` (no path aliases); and you must write type-only imports as `import type { Quest } from './quest.ts'`, with the `.ts` extension. Setting `"erasableSyntaxOnly": true` and `"verbatimModuleSyntax": true` in `tsconfig.json` makes the compiler warn you about all of these. Deno and Bun also run TypeScript directly.
+Limits to know: Node only strips *erasable* syntax, so TypeScript features that generate code (like `enum` and parameter properties) need the `--experimental-transform-types` flag or should be avoided; Node ignores `tsconfig.json` (no path aliases); and you must write type-only imports as `import type { Quest } from './quest.ts'`, with the `.ts` extension. In `tsconfig.json`, set `"noEmit": true`, `"allowImportingTsExtensions": true` (so `tsc` allows `.ts` extensions in imports instead of failing with TS5097), `"erasableSyntaxOnly": true`, and `"verbatimModuleSyntax": true` so the compiler keeps your code compatible with Node's type stripping. Deno and Bun also run TypeScript directly.
 
 The TypeScript compiler itself was rewritten in Go for speed, and that native version shipped as **TypeScript 7**, so type checking even large projects is now much faster than it used to be.
 
